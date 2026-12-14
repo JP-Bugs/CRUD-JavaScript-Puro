@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema CRUD</title>
+</head>
+<body>
+
+    <h1>Sistema de Controle de Itens</h1>
+    <p>Abra o menu para realizar as operações.</p>
+
+    <script>
+        // Array para armazenar os itens
+        let itens = [];
+
+        // Menu principal
+        function menu() {
+            let opcao;
+
+            do {
+                opcao = prompt(
+                    "SISTEMA CRUD\n\n" +
+                    "1 - Adicionar item\n" +
+                    "2 - Mostrar item(s)\n" +
+                    "3 - Atualizar item\n" +
+                    "4 - Remover item\n" +
+                    "5 - Sair\n\n" +
+                    "Escolha uma opção:"
+                );
+
+                switch (opcao) {
+                    case "1":
+                        adicionarItem();
+                        break;
+
+                    case "2":
+                        mostrarItens();
+                        break;
+
+                    case "3":
+                        atualizarItem();
+                        break;
+
+                    case "4":
+                        removerItem();
+                        break;
+
+                    case "5":
+                        alert("Sistema encerrado!");
+                        break;
+
+                    case null:
+                        opcao = "5";
+                        alert("Sistema encerrado!");
+                        break;
+
+                    default:
+                        alert("Opção inválida!");
+                }
+
+            } while (opcao !== "5");
+        }
+
+        // CREATE
+        function adicionarItem() {
+            let item = prompt("Digite o nome do item:");
+
+            if (item !== null && item.trim() !== "") {
+                itens.push(item);
+                alert("Item adicionado com sucesso!");
+            } else {
+                alert("Nome inválido!");
+            }
+        }
+
+        // READ
+        function mostrarItens() {
+            if (itens.length === 0) {
+                alert("Nenhum item cadastrado!");
+                return;
+            }
+
+            let opcao = prompt(
+                "1 - Mostrar todos os itens\n" +
+                "2 - Mostrar um item específico"
+            );
+
+            if (opcao === "1") {
+                let lista = "ITENS CADASTRADOS:\n\n";
+
+                for (let i = 0; i < itens.length; i++) {
+                    lista += (i + 1) + " - " + itens[i] + "\n";
+                }
+
+                alert(lista);
+
+            } else if (opcao === "2") {
+                let indice = Number(prompt("Digite o número do item:"));
+
+                if (Number.isInteger(indice) && indice >= 1 && indice <= itens.length) {
+                    alert("Item: " + itens[indice - 1]);
+                } else {
+                    alert("Item não encontrado!");
+                }
+
+            } else {
+                alert("Opção inválida!");
+            }
+        }
+
+        // UPDATE
+        function atualizarItem() {
+            if (itens.length === 0) {
+                alert("Nenhum item cadastrado!");
+                return;
+            }
+
+            let lista = "ITENS CADASTRADOS:\n\n";
+
+            for (let i = 0; i < itens.length; i++) {
+                lista += (i + 1) + " - " + itens[i] + "\n";
+            }
+
+            let indice = Number(prompt(lista + "\nDigite o número do item que deseja atualizar:"));
+
+            if (Number.isInteger(indice) && indice >= 1 && indice <= itens.length) {
+                let novoItem = prompt("Digite o novo nome:");
+
+                if (novoItem !== null && novoItem.trim() !== "") {
+                    itens[indice - 1] = novoItem;
+                    alert("Item atualizado com sucesso!");
+                } else {
+                    alert("Nome inválido!");
+                }
+
+            } else {
+                alert("Item não encontrado!");
+            }
+        }
+
+        // DELETE
+        function removerItem() {
+            if (itens.length === 0) {
+                alert("Nenhum item cadastrado!");
+                return;
+            }
+
+            let opcao = prompt(
+                "REMOVER ITEM\n\n" +
+                "1 - Remover o primeiro item\n" +
+                "2 - Remover o último item\n" +
+                "3 - Remover um item específico"
+            );
+
+            if (opcao === "1") {
+                let removido = itens.shift();
+                alert("Item removido: " + removido);
+
+            } else if (opcao === "2") {
+                let removido = itens.pop();
+                alert("Item removido: " + removido);
+
+            } else if (opcao === "3") {
+                let lista = "ITENS CADASTRADOS:\n\n";
+
+                for (let i = 0; i < itens.length; i++) {
+                    lista += (i + 1) + " - " + itens[i] + "\n";
+                }
+
+                let indice = Number(prompt(lista + "\nDigite o número do item que deseja remover:"));
+
+                if (Number.isInteger(indice) && indice >= 1 && indice <= itens.length) {
+                    let removido = itens.splice(indice - 1, 1);
+                    alert("Item removido: " + removido[0]);
+                } else {
+                    alert("Item não encontrado!");
+                }
+
+            } else {
+                alert("Opção inválida!");
+            }
+        }
+
+        // Iniciar o sistema
+        menu();
+
+    </script>
+
+</body>
+</html>
